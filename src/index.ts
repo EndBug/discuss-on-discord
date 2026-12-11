@@ -12,10 +12,10 @@ import {Client} from 'discord.js';
   const inputs = await getInputs();
   core.endGroup();
 
-  const exit = (client?: Client) => {
+  const exit = async (client?: Client) => {
     core.info('Done! Exiting...');
-    client?.destroy();
-    // eslint-disable-next-line no-process-exit
+    await client?.destroy();
+
     process.exit();
   };
 
@@ -30,14 +30,14 @@ import {Client} from 'discord.js';
     } else if (commentID !== null)
       throw new Error('Could not get a valid comment ID: ' + commentID);
 
-    exit(client);
+    await exit(client);
   };
 
-  const handleDiscordError = (e: unknown, client: Client) => {
+  const handleDiscordError = async (e: unknown, client: Client) => {
     core.endGroup();
     core.setFailed(e instanceof Error ? e : '' + e);
-    client.destroy();
-    // eslint-disable-next-line no-process-exit
+    await client.destroy();
+
     return process.exit();
   };
 
@@ -56,7 +56,7 @@ import {Client} from 'discord.js';
             throw new Error('Could not parse channel ID from thread link.');
 
           await updateThreadName(channel, client, inputs);
-          exit(client);
+          await exit(client);
         } catch (e) {
           return handleDiscordError(e, client);
         }

@@ -15,7 +15,7 @@ import {Inputs} from './io';
  */
 export async function initClient(
   inputs: Inputs,
-  callback: (client: Client<true>) => Awaitable<void>
+  callback: (client: Client<true>) => Awaitable<void>,
 ) {
   core.startGroup('Initializing Discord client...');
 
@@ -28,7 +28,7 @@ export async function initClient(
 
   client.on('ready', callback);
 
-  client.login(inputs.discord_bot_token);
+  await client.login(inputs.discord_bot_token);
 
   core.endGroup();
 }
@@ -41,7 +41,7 @@ export async function initClient(
  */
 export async function createThread(
   client: Client,
-  inputs: Inputs
+  inputs: Inputs,
 ): Promise<ThreadChannel> {
   core.startGroup('Creating thread...');
   core.info(`Logged in as ${client.user?.tag}`);
@@ -84,7 +84,7 @@ export function getThreadName(inputs: Inputs) {
 export async function updateThreadName(
   threadID: string,
   client: Client,
-  inputs: Inputs
+  inputs: Inputs,
 ) {
   const thread = await client.channels.fetch(threadID);
   if (!thread?.isThread()) throw new Error('Could not fetch thread.');

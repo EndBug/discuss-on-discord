@@ -3,6 +3,7 @@
   "compilerOptions": {
     "rootDir": ".",
     "outDir": "build",
+    "composite": false,
     "declaration": false
   },
   "include": [

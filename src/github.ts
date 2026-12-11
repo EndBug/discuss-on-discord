@@ -11,7 +11,7 @@ import {replaceThreadLink} from './utils';
  */
 export async function commentOnIssue(
   inputs: Inputs,
-  threadLink: string
+  threadLink: string,
 ): Promise<number | null> {
   if (!inputs.issue_comment) {
     core.info('Not going to comment on issue.');

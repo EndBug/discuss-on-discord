@@ -90,7 +90,7 @@ export async function getInputs(): Promise<Inputs> {
   // #region discord_message
   if (!raw.discord_message && !inputs.destination.message)
     throw new Error(
-      'discord_message is empty, but no existing message was provided'
+      'discord_message is empty, but no existing message was provided',
     );
   inputs.discord_message = raw.discord_message;
   // #endregion
@@ -106,7 +106,7 @@ export async function getInputs(): Promise<Inputs> {
 
     if (guild !== inputs.destination.guild)
       throw new Error(
-        'existing_discord_thread is not in the same guild as destination'
+        'existing_discord_thread is not in the same guild as destination',
       );
   }
   inputs.existing_discord_thread = raw.existing_discord_thread || undefined;
